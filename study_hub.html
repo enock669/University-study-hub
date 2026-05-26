@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StudyHub — University Materials Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;0,700;1,300;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream:    #faf6f0;
+      --warm:     #f2ebe0;
+      --clay:     #c8724a;
+      --rust:     #a8501e;
+      --forest:   #2d5a3d;
+      --sage:     #5a8a6a;
+      --ink:      #1c1a18;
+      --muted:    #7a6f63;
+      --card:     #ffffff;
+      --border:   #e8dfd4;
+      --shadow:   rgba(60,40,20,0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(250,246,240,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 36px; height: 36px;
+      background: var(--clay);
+      border-radius: 10px;
+      display: grid; place-items: center;
+      font-size: 18px;
+    }
+
+    .brand-name {
+      font-family: 'Fraunces', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .brand-name span { color: var(--clay); }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    .nav-links button {
+      background: none; border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px; font-weight: 500;
+      color: var(--muted);
+      padding: 8px 14px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-links button:hover { background: var(--warm); color: var(--ink); }
+    .nav-links button.active { background: var(--clay); color: white; }
+
+    .nav-upload-btn {
+      background: var(--clay) !important;
+      color: white !important;
+      border-radius: 10px !important;
+      padding: 8px 18px !important;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-upload-btn:hover { background: var(--rust) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 72px 32px 56px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(20px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--warm);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 20px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(36px, 6vw, 62px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--clay);
+    }
+
+    .hero p {
+      font-size: 17px; font-weight: 300;
+      color: var(--muted);
+      max-width: 520px; margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+
+    /* ── SEARCH ── */
+    .search-wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 16px 56px 16px 20px;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      background: white;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px var(--shadow);
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--clay);
+      box-shadow: 0 4px 24px rgba(200,114,74,0.15);
+    }
+
+    .search-wrap input::placeholder { color: #b0a49a; }
+
+    .search-icon {
+      position: absolute; right: 18px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px; color: var(--muted);
+      pointer-events: none;
+    }
+
+    /* ── STATS ── */
+    .stats {
+      display: flex; justify-content: center; gap: 48px;
+      padding: 32px;
+      border-bottom: 1px solid var(--border);
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .stat { text-align: center; }
+
+    .stat-num {
+      font-family: 'Fraunces', serif;
+      font-size: 28px; font-weight: 700;
+      color: var(--clay);
+    }
+
+    .stat-label {
+      font-size: 12px; font-weight: 500;
+      color: var(--muted);
+      text-transform: uppercase; letter-spacing: 1px;
+      margin-top: 2px;
+    }
+
+    /* ── MAIN LAYOUT ── */
+    .main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 32px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 40px;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar { position: sticky; top: 80px; height: fit-content; }
+
+    .sidebar-section { margin-bottom: 32px; }
+
+    .sidebar-title {
+      font-size: 11px; font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase; letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .filter-btn {
+      display: flex; align-items: center; gap: 10px;
+      width: 100%; padding: 10px 14px;
+      background: none; border: none;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px; font-weight: 400;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.18s;
+      text-align: left;
+    }
+
+    .filter-btn:hover { background: var(--warm); color: var(--ink); }
+
+    .filter-btn.active {
+      background: var(--clay);
+      color: white;
+      font-weight: 500;
+    }
+
+    .filter-btn .f-icon { font-size: 16px; }
+
+    .filter-btn .f-count {
+      margin-left: auto;
+      font-size: 11px;
+      background: rgba(0,0,0,0.08);
+      border-radius: 20px;
+      padding: 2px 7px;
+    }
+
+    .filter-btn.active .f-count { background: rgba(255,255,255,0.25); }
+
+    /* ── CONTENT AREA ── */
+    .content-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .content-title {
+      font-family: 'Fraunces', serif;
+      font-size: 24px; font-weight: 500;
+    }
+
+    .sort-select {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      background: white; color: var(--ink);
+      cursor: pointer; outline: none;
+    }
+
+    /* ── GRID ── */
+    .materials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    /* ── MATERIAL CARD ── */
+    .mat-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      cursor: pointer;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .mat-card::before {
+      content: '';
+      position: absolute; top:0; left:0; right:0; height:3px;
+      background: var(--clay);
+      transform: scaleX(0);
+      transition: transform 0.25s;
+      transform-origin: left;
+    }
+
+    .mat-card:hover {
+      border-color: var(--clay);
+      box-shadow: 0 8px 32px var(--shadow);
+      transform: translateY(-3px);
+    }
+
+    .mat-card:hover::before { transform: scaleX(1); }
+
+    .mat-type-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 1px;
+      padding: 4px 10px; border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    .badge-pdf   { background:#fdecea; color:#c0392b; }
+    .badge-doc   { background:#e8f0fe; color:#1a73e8; }
+    .badge-ppt   { background:#fef3e2; color:#e67e22; }
+    .badge-video { background:#fce8ff; color:#8e44ad; }
+    .badge-link  { background:#e8fdf0; color:#27ae60; }
+    .badge-image { background:#fff8e1; color:#f39c12; }
+    .badge-other { background:#f0f0f0; color:#666; }
+
+    .mat-title {
+      font-family: 'Fraunces', serif;
+      font-size: 16px; font-weight: 500;
+      line-height: 1.4; margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .mat-desc {
+      font-size: 13px; color: var(--muted);
+      line-height: 1.6; margin-bottom: 16px;
+    }
+
+    .mat-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; color: #b0a49a;
+    }
+
+    .mat-subject {
+      background: var(--warm);
+      padding: 3px 9px; border-radius: 5px;
+      font-weight: 500; color: var(--muted);
+    }
+
+    .mat-actions {
+      display: flex; gap: 8px; margin-top: 14px;
+    }
+
+    .btn-download, .btn-view {
+      flex:1; padding: 8px;
+      border-radius: 8px; border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px; font-weight: 500;
+      cursor: pointer; transition: all 0.18s;
+    }
+
+    .btn-view {
+      background: var(--warm);
+      color: var(--ink);
+    }
+    .btn-view:hover { background: var(--border); }
+
+    .btn-download {
+      background: var(--clay);
+      color: white;
+    }
+    .btn-download:hover { background: var(--rust); }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 64px 32px;
+      color: var(--muted);
+    }
+
+    .empty-state .e-icon { font-size: 48px; margin-bottom: 16px; }
+
+    .empty-state h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 22px; margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    /* ── UPLOAD MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset:0; z-index:200;
+      background: rgba(28,26,24,0.55);
+      backdrop-filter: blur(4px);
+      align-items: center; justify-content: center;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--cream);
+      border-radius: 24px;
+      width: 100%; max-width: 540px;
+      margin: 20px;
+      padding: 36px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.25);
+      animation: modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    @keyframes modalIn {
+      from { opacity:0; transform:scale(0.92) translateY(20px); }
+      to   { opacity:1; transform:scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .modal-header h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 24px; font-weight: 700;
+    }
+
+    .modal-close {
+      width: 36px; height: 36px;
+      background: var(--warm); border: none;
+      border-radius: 50%; cursor: pointer;
+      font-size: 18px; color: var(--muted);
+      display: grid; place-items: center;
+      transition: background 0.2s;
+    }
+    .modal-close:hover { background: var(--border); }
+
+    .form-group { margin-bottom: 20px; }
+
+    .form-group label {
+      display: block;
+      font-size: 13px; font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      background: white; color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--clay);
+    }
+
+    /* Drop zone */
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 16px;
+      padding: 40px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: white;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--clay);
+      background: #fff8f4;
+    }
+
+    .dropzone .dz-icon { font-size: 36px; margin-bottom: 12px; }
+
+    .dropzone p {
+      font-size: 14px; color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .dropzone small { font-size: 12px; color: #b0a49a; }
+
+    .dropzone .dz-filename {
+      font-size: 13px; font-weight: 600;
+      color: var(--clay); margin-top: 10px;
+    }
+
+    .submit-btn {
+      width: 100%; padding: 14px;
+      background: var(--clay); color: white;
+      border: none; border-radius: 12px;
+      font-family: 'Fraunces', serif;
+      font-size: 16px; font-weight: 500;
+      cursor: pointer; transition: background 0.2s;
+      margin-top: 8px;
+    }
+    .submit-btn:hover { background: var(--rust); }
+
+    /* ── VIEW MODAL ── */
+    .view-modal {
+      background: white;
+      border-radius: 24px;
+      width: 100%; max-width: 600px;
+      margin: 20px;
+      padding: 36px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.25);
+      animation: modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .view-content { line-height: 1.8; color: var(--muted); font-size: 15px; margin: 20px 0; }
+
+    .view-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+    .view-tag {
+      background: var(--warm);
+      padding: 4px 12px; border-radius: 20px;
+      font-size: 12px; font-weight: 500; color: var(--muted);
+    }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed; bottom: 28px; right: 28px; z-index: 999;
+      background: var(--ink); color: white;
+      padding: 14px 22px; border-radius: 12px;
+      font-size: 14px; font-weight: 500;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      transform: translateY(80px); opacity:0;
+      transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .toast.show { transform: translateY(0); opacity:1; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 40px;
+    }
+
+    footer strong { color: var(--clay); font-family: 'Fraunces', serif; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .main { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .stats { gap: 24px; }
+      nav { padding: 0 16px; }
+      .nav-links button:not(.nav-upload-btn) { display: none; }
+      .hero { padding: 48px 20px 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">
+    <div class="brand-icon">📚</div>
+    <span class="brand-name">Study<span>Hub</span></span>
+  </a>
+  <div class="nav-links">
+    <button class="active" onclick="setPage('home')">Home</button>
+    <button onclick="setPage('recent')">Recent</button>
+    <button onclick="setPage('popular')">Popular</button>
+    <button class="nav-upload-btn" onclick="openUpload()">+ Upload Material</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">🎓 University Study Hub</div>
+  <h1>Your materials,<br><em>all in one place.</em></h1>
+  <p>Upload, share, and discover lecture notes, past papers, assignments, and resources with your fellow students.</p>
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="Search notes, past papers, topics…" oninput="handleSearch()"/>
+    <span class="search-icon">🔍</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num" id="statTotal">0</div>
+    <div class="stat-label">Materials</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" id="statSubjects">0</div>
+    <div class="stat-label">Subjects</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" id="statDownloads">0</div>
+    <div class="stat-label">Downloads</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Browse by Type</div>
+      <button class="filter-btn active" onclick="setFilter('all', this)">
+        <span class="f-icon">🗂️</span> All Materials
+        <span class="f-count" id="cnt-all">0</span>
+      </button>
+      <button class="filter-btn" onclick="setFilter('pdf', this)">
+        <span class="f-icon">📄</span> PDF Notes
+        <span class="f-count" id="cnt-pdf">0</span>
+      </button>
+      <button class="filter-btn" onclick="setFilter('doc', this)">
+        <span class="f-icon">📝</span> Documents
+        <span class="f-count" id="cnt-doc">0</span>
+      </button>
+      <button class="filter-btn" onclick="setFilter('ppt', this)">
+        <span class="f-icon">📊</span> Presentations
+        <span class="f-count" id="cnt-ppt">0</span>
+      </button>
+      <button class="filter-btn" onclick="setFilter('video', this)">
+        <span class="f-icon">🎥</span> Videos
+        <span class="f-count" id="cnt-video">0</span>
+      </button>
+      <button class="filter-btn" onclick="setFilter('link', this)">
+        <span class="f-icon">🔗</span> Links
+        <span class="f-count" id="cnt-link">0</span>
+      </button>
+      <button class="filter-btn" onclick="setFilter('image', this)">
+        <span class="f-icon">🖼️</span> Images
+        <span class="f-count" id="cnt-image">0</span>
+      </button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Subjects</div>
+      <div id="subjectList"></div>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <div>
+    <div class="content-header">
+      <h2 class="content-title" id="contentTitle">All Materials</h2>
+      <select class="sort-select" onchange="handleSort(this.value)">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="az">A → Z</option>
+        <option value="popular">Most Downloaded</option>
+      </select>
+    </div>
+    <div class="materials-grid" id="materialsGrid"></div>
+  </div>
+
+</div>
+
+<!-- UPLOAD MODAL -->
+<div class="modal-overlay" id="uploadModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>📤 Share a Material</h2>
+      <button class="modal-close" onclick="closeUpload()">✕</button>
+    </div>
+
+    <div class="form-group">
+      <label>Title *</label>
+      <input type="text" id="f-title" placeholder="e.g. Network Security Lecture 3 Notes"/>
+    </div>
+
+    <div class="form-group">
+      <label>Subject / Course *</label>
+      <input type="text" id="f-subject" placeholder="e.g. Cybersecurity, Data Structures…"/>
+    </div>
+
+    <div class="form-group">
+      <label>Type *</label>
+      <select id="f-type">
+        <option value="">— Select type —</option>
+        <option value="pdf">📄 PDF Notes</option>
+        <option value="doc">📝 Document (Word/Text)</option>
+        <option value="ppt">📊 Presentation</option>
+        <option value="video">🎥 Video</option>
+        <option value="link">🔗 Link / URL</option>
+        <option value="image">🖼️ Image / Diagram</option>
+        <option value="other">📦 Other</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Description</label>
+      <textarea id="f-desc" rows="3" placeholder="What's in this material? Help your classmates find it easily."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Attach File or Link</label>
+      <div class="dropzone" id="dropzone"
+           ondragover="dzOver(event)"
+           ondragleave="dzLeave()"
+           ondrop="dzDrop(event)"
+           onclick="document.getElementById('fileInput').click()">
+        <div class="dz-icon">📎</div>
+        <p>Drag & drop your file here</p>
+        <small>or click to browse — PDF, DOCX, PPTX, images, videos…</small>
+        <div class="dz-filename" id="dz-name"></div>
+      </div>
+      <input type="file" id="fileInput" style="display:none" onchange="fileChosen(this)"/>
+    </div>
+
+    <div class="form-group" id="linkGroup" style="display:none">
+      <label>Or paste a URL</label>
+      <input type="url" id="f-link" placeholder="https://…"/>
+    </div>
+
+    <button class="submit-btn" onclick="submitMaterial()">Share with StudyHub ✨</button>
+  </div>
+</div>
+
+<!-- VIEW MODAL -->
+<div class="modal-overlay" id="viewModal">
+  <div class="view-modal">
+    <div class="modal-header">
+      <h2 id="vm-title" style="font-family:'Fraunces',serif;"></h2>
+      <button class="modal-close" onclick="closeView()">✕</button>
+    </div>
+    <div id="vm-badge"></div>
+    <div class="view-content" id="vm-desc"></div>
+    <div class="view-tags" id="vm-tags"></div>
+    <div class="mat-actions" style="margin-top:24px;">
+      <button class="btn-view" style="flex:1;padding:12px;" onclick="closeView()">← Back</button>
+      <button class="btn-download" style="flex:2;padding:12px;font-size:15px;" id="vm-download-btn">⬇ Download / Open</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<footer>
+  Made with ❤️ for students · <strong>StudyHub</strong> · University Materials Platform
+</footer>
+
+<script>
+  // ── STATE ──
+  let materials = JSON.parse(localStorage.getItem('studyhub_materials') || '[]');
+  let currentFilter = 'all';
+  let currentSort   = 'newest';
+  let currentSearch = '';
+  let selectedFile  = null;
+  let totalDownloads = parseInt(localStorage.getItem('studyhub_downloads') || '0');
+
+  // Seed with some starter materials if empty
+  if (materials.length === 0) {
+    materials = [
+      {
+        id: 1, title: 'Introduction to Cybersecurity', subject: 'Cybersecurity',
+        type: 'pdf', desc: 'Comprehensive overview of cybersecurity principles, threat models, and basic defence strategies. Great starting point for all Year 1 students.',
+        date: Date.now() - 86400000 * 3, downloads: 24, filename: 'intro-cybersec.pdf', url: ''
+      },
+      {
+        id: 2, title: 'Network Fundamentals – Lecture Slides', subject: 'Networking',
+        type: 'ppt', desc: 'Full slide deck covering OSI model, TCP/IP stack, subnetting, and routing protocols.',
+        date: Date.now() - 86400000 * 7, downloads: 18, filename: 'network-fundamentals.pptx', url: ''
+      },
+      {
+        id: 3, title: 'Past Exam Paper 2023 – Database Systems', subject: 'Database Systems',
+        type: 'pdf', desc: 'Official past examination paper with all questions. Practice this before your finals!',
+        date: Date.now() - 86400000 * 14, downloads: 41, filename: 'db-exam-2023.pdf', url: ''
+      },
+      {
+        id: 4, title: 'Python for Beginners – Full Course', subject: 'Programming',
+        type: 'link', desc: 'Excellent free YouTube playlist covering Python from scratch. Covers functions, OOP, file handling and more.',
+        date: Date.now() - 86400000 * 2, downloads: 12, filename: '', url: 'https://www.youtube.com/playlist?list=PLWKjhJtqVAbnqBxcdjVGgT3uVR10bzTEB'
+      },
+      {
+        id: 5, title: 'Cryptography Notes – Week 4 & 5', subject: 'Cybersecurity',
+        type: 'doc', desc: 'Handwritten-style notes on symmetric & asymmetric encryption, hashing algorithms, and digital signatures.',
+        date: Date.now() - 86400000 * 1, downloads: 9, filename: 'crypto-notes.docx', url: ''
+      },
+      {
+        id: 6, title: 'Linux Command Line Cheat Sheet', subject: 'Operating Systems',
+        type: 'image', desc: 'One-page visual cheat sheet with the most useful Linux commands for ethical hacking and system admin.',
+        date: Date.now() - 86400000 * 5, downloads: 33, filename: 'linux-cheatsheet.png', url: ''
+      },
+    ];
+    save();
+  }
+
+  function save() {
+    localStorage.setItem('studyhub_materials', JSON.stringify(materials));
+    localStorage.setItem('studyhub_downloads', totalDownloads);
+  }
+
+  // ── RENDER ──
+  function render() {
+    let list = [...materials];
+
+    // Filter by type
+    if (currentFilter !== 'all') {
+      list = list.filter(m => m.type === currentFilter);
+    }
+
+    // Filter by search
+    if (currentSearch.trim()) {
+      const q = currentSearch.toLowerCase();
+      list = list.filter(m =>
+        m.title.toLowerCase().includes(q) ||
+        m.subject.toLowerCase().includes(q) ||
+        m.desc.toLowerCase().includes(q)
+      );
+    }
+
+    // Sort
+    if (currentSort === 'newest')  list.sort((a,b) => b.date - a.date);
+    if (currentSort === 'oldest')  list.sort((a,b) => a.date - b.date);
+    if (currentSort === 'az')      list.sort((a,b) => a.title.localeCompare(b.title));
+    if (currentSort === 'popular') list.sort((a,b) => b.downloads - a.downloads);
+
+    const grid = document.getElementById('materialsGrid');
+    grid.innerHTML = '';
+
+    if (list.length === 0) {
+      grid.innerHTML = `<div class="empty-state">
+        <div class="e-icon">🔍</div>
+        <h3>Nothing here yet</h3>
+        <p>Be the first to upload a material for this category!</p>
+      </div>`;
+    } else {
+      list.forEach((m, i) => {
+        const card = document.createElement('div');
+        card.className = 'mat-card';
+        card.style.animationDelay = (i * 0.05) + 's';
+        card.innerHTML = `
+          <div class="mat-type-badge badge-${m.type}">${typeEmoji(m.type)} ${typeLabel(m.type)}</div>
+          <div class="mat-title">${escHtml(m.title)}</div>
+          <div class="mat-desc">${escHtml(m.desc || 'No description provided.')}</div>
+          <div class="mat-meta">
+            <span class="mat-subject">${escHtml(m.subject)}</span>
+            <span>${timeAgo(m.date)}</span>
+          </div>
+          <div class="mat-actions">
+            <button class="btn-view" onclick="viewMaterial(${m.id})">👁 View</button>
+            <button class="btn-download" onclick="downloadMaterial(${m.id})">⬇ ${m.downloads}</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    updateCounts();
+    updateSubjects();
+    updateStats();
+  }
+
+  function updateCounts() {
+    const types = ['pdf','doc','ppt','video','link','image'];
+    document.getElementById('cnt-all').textContent = materials.length;
+    types.forEach(t => {
+      const el = document.getElementById('cnt-' + t);
+      if (el) el.textContent = materials.filter(m => m.type === t).length;
+    });
+  }
+
+  function updateSubjects() {
+    const subjects = [...new Set(materials.map(m => m.subject))].sort();
+    const list = document.getElementById('subjectList');
+    list.innerHTML = subjects.map(s => {
+      const count = materials.filter(m => m.subject === s).length;
+      return `<button class="filter-btn" onclick="searchSubject('${escHtml(s)}')">
+        <span class="f-icon">📌</span> ${escHtml(s)}
+        <span class="f-count">${count}</span>
+      </button>`;
+    }).join('');
+  }
+
+  function updateStats() {
+    document.getElementById('statTotal').textContent = materials.length;
+    const subjects = new Set(materials.map(m => m.subject));
+    document.getElementById('statSubjects').textContent = subjects.size;
+    document.getElementById('statDownloads').textContent = totalDownloads;
+  }
+
+  // ── ACTIONS ──
+  function setFilter(type, btn) {
+    currentFilter = type;
+    currentSearch = '';
+    document.getElementById('searchInput').value = '';
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('contentTitle').textContent =
+      type === 'all' ? 'All Materials' : typeLabel(type) + 's';
+    render();
+  }
+
+  function searchSubject(subject) {
+    currentFilter = 'all';
+    currentSearch = subject;
+    document.getElementById('searchInput').value = subject;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.filter-btn')[0].classList.add('active');
+    document.getElementById('contentTitle').textContent = subject;
+    render();
+  }
+
+  function handleSearch() {
+    currentSearch = document.getElementById('searchInput').value;
+    render();
+  }
+
+  function handleSort(val) {
+    currentSort = val;
+    render();
+  }
+
+  function setPage(page) {
+    document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    if (page === 'recent')  { currentSort = 'newest';   handleSort('newest'); }
+    if (page === 'popular') { currentSort = 'popular';  handleSort('popular'); }
+    if (page === 'home')    { currentFilter = 'all'; currentSearch = ''; currentSort = 'newest'; render(); }
+  }
+
+  function viewMaterial(id) {
+    const m = materials.find(x => x.id === id);
+    if (!m) return;
+    document.getElementById('vm-title').textContent = m.title;
+    document.getElementById('vm-badge').innerHTML =
+      `<div class="mat-type-badge badge-${m.type}" style="margin-bottom:16px;">${typeEmoji(m.type)} ${typeLabel(m.type)} · ${m.subject}</div>`;
+    document.getElementById('vm-desc').textContent = m.desc || 'No description provided.';
+    document.getElementById('vm-tags').innerHTML =
+      `<span class="view-tag">📅 ${new Date(m.date).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</span>
+       <span class="view-tag">⬇ ${m.downloads} downloads</span>
+       <span class="view-tag">📌 ${m.subject}</span>`;
+    const dlBtn = document.getElementById('vm-download-btn');
+    dlBtn.onclick = () => { downloadMaterial(id); closeView(); };
+    document.getElementById('viewModal').classList.add('open');
+  }
+
+  function closeView() {
+    document.getElementById('viewModal').classList.remove('open');
+  }
+
+  function downloadMaterial(id) {
+    const m = materials.find(x => x.id === id);
+    if (!m) return;
+    m.downloads++;
+    totalDownloads++;
+    save();
+    render();
+
+    // If it has a stored file blob URL, trigger download
+    if (m.blobUrl) {
+      const a = document.createElement('a');
+      a.href = m.blobUrl;
+      a.download = m.filename || 'material';
+      a.click();
+    } else if (m.url) {
+      window.open(m.url, '_blank');
+    } else {
+      showToast('✅ Download counted! File saved locally.');
+    }
+  }
+
+  // ── UPLOAD ──
+  function openUpload() {
+    document.getElementById('uploadModal').classList.add('open');
+    document.getElementById('linkGroup').style.display = 'none';
+    document.getElementById('f-type').onchange = function() {
+      document.getElementById('linkGroup').style.display =
+        this.value === 'link' ? 'block' : 'none';
+    };
+  }
+
+  function closeUpload() {
+    document.getElementById('uploadModal').classList.remove('open');
+    // Reset form
+    ['f-title','f-subject','f-desc','f-link'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    document.getElementById('f-type').value = '';
+    document.getElementById('dz-name').textContent = '';
+    selectedFile = null;
+  }
+
+  function submitMaterial() {
+    const title   = document.getElementById('f-title').value.trim();
+    const subject = document.getElementById('f-subject').value.trim();
+    const type    = document.getElementById('f-type').value;
+    const desc    = document.getElementById('f-desc').value.trim();
+    const link    = document.getElementById('f-link').value.trim();
+
+    if (!title || !subject || !type) {
+      showToast('⚠️ Please fill in Title, Subject, and Type.'); return;
+    }
+
+    const newItem = {
+      id: Date.now(),
+      title, subject, type, desc,
+      date: Date.now(),
+      downloads: 0,
+      filename: selectedFile ? selectedFile.name : '',
+      url: link,
+      blobUrl: ''
+    };
+
+    // If file selected, create a blob URL (persists in session)
+    if (selectedFile) {
+      newItem.blobUrl = URL.createObjectURL(selectedFile);
+    }
+
+    materials.unshift(newItem);
+    save();
+    closeUpload();
+    currentFilter = 'all';
+    currentSort = 'newest';
+    render();
+    showToast('🎉 Material shared successfully!');
+  }
+
+  // ── DROPZONE ──
+  function dzOver(e) {
+    e.preventDefault();
+    document.getElementById('dropzone').classList.add('dragover');
+  }
+  function dzLeave() {
+    document.getElementById('dropzone').classList.remove('dragover');
+  }
+  function dzDrop(e) {
+    e.preventDefault();
+    dzLeave();
+    const file = e.dataTransfer.files[0];
+    if (file) { selectedFile = file; document.getElementById('dz-name').textContent = '📎 ' + file.name; }
+  }
+  function fileChosen(input) {
+    if (input.files[0]) {
+      selectedFile = input.files[0];
+      document.getElementById('dz-name').textContent = '📎 ' + selectedFile.name;
+    }
+  }
+
+  // ── HELPERS ──
+  function typeLabel(t) {
+    return {pdf:'PDF Note',doc:'Document',ppt:'Presentation',video:'Video',link:'Link',image:'Image',other:'Other'}[t] || 'File';
+  }
+  function typeEmoji(t) {
+    return {pdf:'📄',doc:'📝',ppt:'📊',video:'🎥',link:'🔗',image:'🖼️',other:'📦'}[t] || '📁';
+  }
+  function timeAgo(ts) {
+    const diff = Date.now() - ts;
+    if (diff < 60000)    return 'just now';
+    if (diff < 3600000)  return Math.floor(diff/60000) + 'm ago';
+    if (diff < 86400000) return Math.floor(diff/3600000) + 'h ago';
+    return Math.floor(diff/86400000) + 'd ago';
+  }
+  function escHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // Close modals on overlay click
+  document.getElementById('uploadModal').addEventListener('click', function(e) {
+    if (e.target === this) closeUpload();
+  });
+  document.getElementById('viewModal').addEventListener('click', function(e) {
+    if (e.target === this) closeView();
+  });
+
+  // ── INIT ──
+  render();
+</script>
+</body>
+</html>
